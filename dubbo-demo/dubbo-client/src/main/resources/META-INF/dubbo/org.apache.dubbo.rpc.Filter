@@ -1,0 +1,2 @@
+logConsumerFilter=com.ryan.filters.LogConsumerFilter
+logProviderFilter=com.ryan.filters.LogProviderFilter

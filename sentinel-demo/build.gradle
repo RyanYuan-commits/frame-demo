@@ -1,0 +1,21 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.ryan'
+version = '1.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'com.alibaba.csp:sentinel-core:1.8.6'
+    implementation 'com.alibaba.csp:sentinel-transport-simple-http:1.8.6'
+
+    testImplementation 'junit:junit:4.13.2'
+}
+
+test {
+    useJUnitPlatform()
+}

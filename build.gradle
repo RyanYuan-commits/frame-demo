@@ -1,0 +1,61 @@
+plugins {
+    id("org.springframework.boot") version("2.7.18") apply(false)
+}
+
+allprojects {
+    apply plugin: 'base'
+    apply plugin: 'maven-publish'
+    apply plugin: 'java-library'
+    apply plugin: 'checkstyle'
+    apply plugin: 'project-report'
+
+    group 'com.ryan'
+    version '1.0'
+
+    java {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    repositories {
+        maven { url "https://maven.pdd.net/repository/maven-public/" }
+    }
+
+    tasks.register("sourceJar", Jar) {
+        archiveClassifier = "sources"
+    }
+
+    publishing {
+        publications {
+            it.create("mavenJava", MavenPublication) {
+                from components.java
+                artifact(sourceJar) {
+                    classifier "sources"
+                }
+            }
+        }
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = "UTF-8"
+    }
+
+    checkstyle {
+        toolVersion = "7.6"
+        configFile file("${project.rootDir}/checkstyle/pdd-java.xml")
+    }
+
+    tasks.withType(Checkstyle).configureEach {
+        checkstyleTask ->
+            checkstyleTask.doLast {
+                reports.configureEach {
+                    report ->
+                        def outputFile = report.destination
+                        if (outputFile.exists() && outputFile.text.contains("<error ")) {
+                            throw new GradleException("There were checkstyle warnings! For more info check $outputFile")
+                        }
+                }
+            }
+    }
+
+}

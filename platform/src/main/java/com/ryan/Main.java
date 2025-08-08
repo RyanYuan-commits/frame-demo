@@ -1,9 +1,10 @@
 package com.ryan;
 
-import java.util.concurrent.ArrayBlockingQueue;
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.PriorityBlockingQueue;
+import java.util.concurrent.SynchronousQueue;
 
 /**
  * @author wenshuiqing
@@ -12,15 +13,9 @@ import java.util.concurrent.TimeUnit;
  **/
 public class Main {
 
-    static ThreadPoolExecutor executor = new ThreadPoolExecutor(
-            5, 10, 1000,
-            TimeUnit.MICROSECONDS, new ArrayBlockingQueue<>(20),
-            new ThreadPoolExecutor.CallerRunsPolicy()
-    );
-
     public static void main(String[] args) {
-        CompletableFuture<Integer> completableFuture = CompletableFuture.supplyAsync(() -> 1 + 3, executor);
-        completableFuture.thenAccept(System.out::println);
+        PriorityBlockingQueue<Integer> integers = new PriorityBlockingQueue<>();
+        integers.put(1);
     }
 
 }

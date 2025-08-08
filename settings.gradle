@@ -7,4 +7,6 @@ include 'dubbo-demo:dubbo-server'
 findProject(':dubbo-demo:dubbo-server')?.name = 'dubbo-server'
 include 'dubbo-demo:dubbo-client'
 findProject(':dubbo-demo:dubbo-client')?.name = 'dubbo-client'
+include 'spring-web-demo'
+include 'spring-demo'
 

@@ -1,0 +1,21 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.ryan'
+version = '1.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    // 整合 Spring web
+    implementation 'org.springframework.boot:spring-boot-starter-web:2.7.18'
+}
+
+test {
+    useJUnitPlatform()
+}

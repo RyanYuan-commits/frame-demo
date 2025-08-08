@@ -20,8 +20,7 @@ import java.util.concurrent.CompletableFuture;
  * @creat 2025-07-15 14:26
  **/
 @ImportResource({"classpath:dubbo-client.xml"})
-@SpringBootApplication
-@ComponentScan(basePackages = "com.ryan.client")
+@SpringBootApplication(scanBasePackages = "com.ryan.client")
 public class DubboConsumerApplication implements CommandLineRunner {
 
     @Resource

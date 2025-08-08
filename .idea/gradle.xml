@@ -16,6 +16,8 @@
             <option value="$PROJECT_DIR$/dubbo-demo/dubbo-server" />
             <option value="$PROJECT_DIR$/platform" />
             <option value="$PROJECT_DIR$/sentinel-demo" />
+            <option value="$PROJECT_DIR$/spring-demo" />
+            <option value="$PROJECT_DIR$/spring-web-demo" />
             <option value="$PROJECT_DIR$/zookeeper-demo" />
           </set>
         </option>

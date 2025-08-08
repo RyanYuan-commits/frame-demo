@@ -1,6 +1,8 @@
 package com.ryan.server;
 
 import com.ryan.server.service.UserService;
+import org.apache.dubbo.common.extension.ExtensionLoader;
+import org.apache.dubbo.rpc.model.ApplicationModel;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
@@ -17,15 +19,16 @@ import java.util.Collections;
  * @description
  * @creat 2025-07-13 10:31
  **/
-@ImportResource({"classpath:dubbo-server.xml"})
-@SpringBootApplication
 public class DubboServerApplication {
 
     public static void main(String[] args) {
-        System.out.println(LoggerFactory.getILoggerFactory().getClass().getName());
-        SpringApplication app = new SpringApplication(DubboServerApplication.class);
-        app.setDefaultProperties(Collections.singletonMap("server.port", "8081"));
-        app.run(args);
+        ApplicationModel applicationModel = ApplicationModel.defaultModel();
+        ExtensionLoader<UserService> extensionLoader = applicationModel.getExtensionLoader(UserService.class);
+        UserService userService1 = extensionLoader.getExtension("userService");
+        System.out.println(userService1.hashCode());
+
+        UserService userService2 = extensionLoader.getExtension("userService");
+        System.out.println(userService2.hashCode());
     }
 
 }

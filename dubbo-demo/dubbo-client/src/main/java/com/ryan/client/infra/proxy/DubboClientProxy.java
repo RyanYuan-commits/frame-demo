@@ -27,7 +27,7 @@ public class DubboClientProxy<T> implements InvocationHandler {
     public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
         DubboFeignClient annotation = declaringClass.getAnnotation(DubboFeignClient.class);
         Class<?> remoteClass = annotation.remoteClass();
-        
+        return null;
     }
 
 }

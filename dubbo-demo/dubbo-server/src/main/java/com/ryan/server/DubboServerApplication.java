@@ -2,6 +2,7 @@ package com.ryan.server;
 
 import com.ryan.server.service.UserService;
 import org.apache.dubbo.common.extension.ExtensionLoader;
+import org.apache.dubbo.config.spring.context.annotation.EnableDubboConfig;
 import org.apache.dubbo.rpc.model.ApplicationModel;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
@@ -19,9 +20,15 @@ import java.util.Collections;
  * @description
  * @creat 2025-07-13 10:31
  **/
+@EnableDubboConfig
+@SpringBootApplication
 public class DubboServerApplication {
 
     public static void main(String[] args) {
+        SpringApplication.run(DubboServerApplication.class, args);
+    }
+
+    public void temp() {
         ApplicationModel applicationModel = ApplicationModel.defaultModel();
         ExtensionLoader<UserService> extensionLoader = applicationModel.getExtensionLoader(UserService.class);
         UserService userService1 = extensionLoader.getExtension("userService");
